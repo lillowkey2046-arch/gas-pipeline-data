@@ -1,0 +1,5 @@
+﻿input,split,n,unique,present_in_train
+raw_39.9_100s,validation,200,200,0
+raw_39.9_100s,test,200,198,3
+two_traces,validation,200,200,1
+two_traces,test,200,198,3
