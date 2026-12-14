@@ -1,0 +1,130 @@
+{
+  "commit": "0e9cb2be231b892ffac90a12ac7295e03cc40f53",
+  "git_blob": "50a9de6d2a757cfc9ca65c00dc3b0c9402d5d8af",
+  "archive_sha256": "fbdf2d8b588c1899f65f2f56e547b11eb6b94459ace861f6bafece41c83e1b73",
+  "n_cases": 1786,
+  "counts": {
+    "leak": 1356,
+    "valve_closure": 280,
+    "normal": 10,
+    "pressure_adjustment": 20,
+    "flow_adjustment": 120
+  },
+  "matrix_shape": [
+    39,
+    3001
+  ],
+  "nonfinite": 0,
+  "distinct_matrices": 1784,
+  "shared_matrices": [
+    [
+      "leak_S1_P1_D25_P9.0_Q1400",
+      "leak_S1_P1_D50_P9.0_Q1400",
+      "normal_P9.0_Q1400"
+    ]
+  ],
+  "flag_counts": {
+    "same_pressure_different_labels": 3,
+    "flat_event": 2,
+    "raq_pair_differs": 68,
+    "baseline_differs": 107
+  },
+  "n_flagged": 178,
+  "max_bwl_gap_kpa": 0.0,
+  "n_baseline_mismatches_by_class": {
+    "flow_adjustment": 107
+  },
+  "split": {
+    "train": {
+      "n": 944,
+      "segments": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S7",
+        "S9",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S24",
+        "S25",
+        "S26",
+        "S28",
+        "S30",
+        "S31",
+        "S32",
+        "S34"
+      ],
+      "locations": 118,
+      "n_per_diameter": {
+        "25": 118,
+        "50": 118,
+        "100": 118,
+        "150": 118,
+        "200": 118,
+        "300": 118,
+        "400": 118,
+        "600": 118
+      },
+      "n_raq_diff": 42,
+      "n_flat": 0
+    },
+    "validation": {
+      "n": 200,
+      "segments": [
+        "S6",
+        "S8",
+        "S19",
+        "S23",
+        "S29"
+      ],
+      "locations": 25,
+      "n_per_diameter": {
+        "25": 25,
+        "50": 25,
+        "100": 25,
+        "150": 25,
+        "200": 25,
+        "300": 25,
+        "400": 25,
+        "600": 25
+      },
+      "n_raq_diff": 26,
+      "n_flat": 0
+    },
+    "test": {
+      "n": 200,
+      "segments": [
+        "S1",
+        "S10",
+        "S16",
+        "S27",
+        "S33"
+      ],
+      "locations": 25,
+      "n_per_diameter": {
+        "25": 25,
+        "50": 25,
+        "100": 25,
+        "150": 25,
+        "200": 25,
+        "300": 25,
+        "400": 25,
+        "600": 25
+      },
+      "n_raq_diff": 0,
+      "n_flat": 2
+    }
+  },
+  "cross_fold_duplicate_matrices": 0,
+  "cross_fold_segments": 0,
+  "cross_fold_locations": 0
+}
