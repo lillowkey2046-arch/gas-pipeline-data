@@ -4,9 +4,22 @@
 
 [下载管道工况数据集（ZIP，约 38 MiB）](./管道工况数据集.zip?raw=true)
 
-[工况索引](metadata/manifest.csv) · [测点表](metadata/sensors.csv) · [数据字典](docs/data.md) · [管段划分](metadata/split.csv) · [评估协议](docs/protocol.md) · [复核材料](docs/results.md) · [相关数据集](docs/related-work.md)
+[工况索引](metadata/manifest.csv) · [测点表](metadata/sensors.csv) · [数据字典](docs/data.md) · [管线与测点图](docs/illustrations.md) · [仿真核查](docs/validation.md) · [发布与引用](release/README.md)
 
 数据版本为 `v0.2.0-rc1`。只读取压力矩阵时，下载上面的 ZIP 即可。复现实验时请下载整个仓库，保留根目录下的 ZIP。
+
+## 快速上手
+
+使用 Python 3.12，在仓库根目录运行。示例只依赖 NumPy 和 SciPy，直接读取压缩包中的 MAT 文件。
+
+```sh
+python3 release/verify.py
+python3 -m pip install numpy==2.3.5 scipy==1.15.3
+python3 examples/quickstart.py
+python3 examples/quickstart.py --predict
+```
+
+[最小示例](examples/quickstart.py)默认读取训练集中的 S3/P4、50 mm 工况，将 39 × 3,001 的压力矩阵转换成 2 × 61 的特征。`--predict` 使用 944 条训练记录，对[固定划分](metadata/split.csv)的第一条验证记录运行一次最近邻预测。预期预测值与标签均为 25 mm。单条预测只用于确认流程可用。
 
 ## 工况
 
@@ -44,6 +57,17 @@
 
 `.mat` 文件只存储压力时序。流量设定等工况信息见目录和文件名。
 
+## 管线与测点
+
+[管线示意与测点分布图](docs/illustrations.md)标出首末站、F10 阀室附近的连接、段内漏点以及 39 路压力对 34 个管段泄漏的响应。图中每一行均可回查到矩阵行号和节点编号。当前没有完整的管网连接表，行号不代表沿线距离。
+
+<details>
+<summary>查看管线局部连接与 39 路测点分布</summary>
+
+![首末站、局部连接、段内位置及 39 路测点响应图](docs/network.svg)
+
+</details>
+
 ## Python 读取示例
 
 需要 Python 3.11 或更新版本及 SciPy。从 ZIP 所在目录运行。压缩包内的中文路径使用 `gb18030` 解码。
@@ -70,6 +94,10 @@ print(key, pressure.shape, pressure.dtype)
 
 在首站压力 9.0 MPa、日输量 1,400 万 m³ 的条件下，DD 站调流和 S3/P4 的 50 mm 泄漏在动作后 60 秒内的最大压力变化都约为 **4.20 kPa**。调流后 13.2 秒，已有测点变化达到 1 kPa。泄漏工况达到同一幅度用了 40.2 秒。
 
+![DD 站调流时当地压力上升，S3/P4 泄漏时 F03 阀室压力下降，图中叠加同条件稳态参考](docs/pressures.svg)
+
+左图中，调流后 DD 站压力上升约 4.20 kPa。右图中，泄漏后 F03 阀室压力下降约 4.20 kPa。两幅图各有一条曲线与同条件稳态参考重合。[原始压力与曲线选取方法](docs/illustrations.md#原始压力对照)
+
 ![正常调流与 50 mm 泄漏的压力变化曲线在 13.2 秒和 40.2 秒首次达到 1 kPa，两者在 60 秒内峰值相同](docs/example_traces.svg)
 
 每个时刻取 39 路压力相对 39.9 秒的绝对变化最大值。虚线用于比较响应时间，未经现场报警标定。相同首站条件下，12 条调流记录中有 10 条能找到峰值完全相同的泄漏记录，共 44 对。[匹配方法](docs/data.md#调流与泄漏的峰值匹配) · [配对明细](results/peak_pairs.csv) · [图中数据](results/example_traces.csv)
@@ -87,7 +115,7 @@ print(key, pressure.shape, pressure.dtype)
 
 两行均计入全部 200 条测试记录。GRU 报告三个随机种子的均值与样本标准差。最近邻正确识别 190 条，10 个错误均在 S1 管段。该任务考察同一管线内的孔径识别，现场告警和跨管线表现尚未验证。
 
-[五种方法的完整记录](docs/results.md) · [逐管段得分](results/fixed/by_segment.csv) · [逐条预测](results/fixed/predictions.csv)
+[评估协议](docs/protocol.md) · [五种方法的完整记录](docs/results.md) · [逐管段得分](results/fixed/by_segment.csv) · [逐条预测](results/fixed/predictions.csv) · [相关数据集](docs/related-work.md)
 
 ## 复现
 
@@ -115,4 +143,4 @@ python3 benchmark/run.py 管道工况数据集.zip my_validation
 - 12 条补充泄漏只覆盖 3 个漏点和 2 种孔径，不能代表整条管线在其他首站条件下的表现。
 - 本版尚未附可独立复核的泄漏瞬态实测对照。对已标记记录的物理原因保留判断。
 
-引用记录时请保留版本号、提交标识和[数据指纹](metadata/audit.json)。本候选版未声明开放许可。
+引用记录时请保留版本号、提交标识和[数据指纹](metadata/audit.json)。本候选版未声明开放许可，尚未分配 DOI。详见[数据发布与引用方案](release/README.md)。
