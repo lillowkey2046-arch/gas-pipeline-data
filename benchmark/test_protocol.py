@@ -4,10 +4,23 @@ import tempfile
 from pathlib import Path
 import numpy as np
 from prepare import HERE
+from peak_pairs import delay, trace
 from run import features, load_index, score, simple
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_pressure_pair_window(self):
+        p = np.full((39, 3001), 9.0)
+        p[1, 398] = 9.1
+        p[1, 1001] = 9.1
+        self.assertEqual(delay(trace(p)), "")
+        p[38, 1000] = 8.875
+        self.assertEqual(delay(trace(p)), 60.0)
+        p[0, 400] = 9.125
+        self.assertEqual(delay(trace(p)), 0.0)
+        self.assertEqual(trace(p).max(), 125)
+        self.assertEqual(delay(np.array([0.99, 1.0, 2.0])), 0.1)
+
     def test_exact_endpoints(self):
         pressure = np.full((39, 3001), 9.0)
         pressure[:, 0:399] = 123

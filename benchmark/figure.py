@@ -1,4 +1,4 @@
-"""Create the four-panel figure from the verified CSV tables."""
+"""Draw the fixed benchmark and the paired pressure traces from CSV tables."""
 import argparse
 from pathlib import Path
 from statistics import mean
@@ -116,9 +116,43 @@ def draw(folder, out):
     plt.close(fig)
 
 
+def draw_pair(folder, out):
+    rows = read(folder / "example_traces.csv")
+    t = np.array([float(r["elapsed_s"]) for r in rows])
+    fig, ax = plt.subplots(figsize=(160/25.4, 66/25.4), facecolor="white")
+    fig.subplots_adjust(left=.097, right=.966, bottom=.19, top=.92)
+    ax.set(xlim=(0, 60), ylim=(-.12, 4.65),
+           xlabel="Time since event onset (s)", ylabel="Max. absolute pressure change (kPa)")
+    ax.set_xticks(np.arange(0, 61, 10))
+    ax.set_yticks(np.arange(5))
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", lw=.5, color=GRID)
+    ax.axhline(1, color=SOFT, dashes=(3, 3), lw=.65)
+    for key, label, color, symbol, pos in (
+            ("flow_kpa", "Flow adjustment at DD", TEAL, "o", (8, 2.28)),
+            ("leak_kpa", "50 mm leak at S3/P4", ORANGE, "s", (42, .35))):
+        y = np.array([float(r[key]) for r in rows])
+        ax.plot(t, y, color=color, lw=1.05)
+        j = np.flatnonzero(y >= 1)[0]
+        ax.scatter(t[j], y[j], marker=symbol, edgecolor="white", facecolor=color,
+                   linewidth=.6, s=22, zorder=4)
+        ax.annotate(f"{t[j]:.1f} s", (t[j], y[j]), xytext=(-5, 7),
+                    textcoords="offset points", ha="right", color=color, weight="bold")
+        ax.text(*pos, label, weight="bold", color=color, fontsize=7.8)
+    ax.annotate(f"Shared peak  {y.max():.2f} kPa", xy=(59.9, y.max()), xytext=(35.5, 4.48),
+                va="center", ha="left", color=INK, fontsize=7.4,
+                arrowprops=dict(arrowstyle="-", lw=.65, color=SOFT, shrinkB=4,
+                                connectionstyle="angle,angleA=0,angleB=90,rad=2"))
+    fig.savefig(out / "example_traces.svg", metadata={"Date": None})
+    fig.savefig(out / "example_traces.pdf", metadata={"CreationDate": None})
+    fig.savefig(out / "example_traces.png", dpi=600)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("out", type=Path)
     a.add_argument("--results", type=Path, default=HERE.parent / "results")
     args = a.parse_args()
     draw(args.results, args.out)
+    draw_pair(args.results, args.out)

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from check import verify
 from overlap import posthoc
+from peak_pairs import compare_peaks
 from prepare import HERE, check, run as prepare
 from run import run as evaluate
 
@@ -46,6 +47,7 @@ def main():
     evaluate(args.archive, index, results / "fixed", test=True)
     verify(index, results)
     posthoc(args.archive, index, results)
+    compare_peaks(args.archive, index, results)
     files = [p.relative_to(ROOT / "results") for p in (ROOT / "results").rglob("*")
              if p.suffix in {".json", ".csv"}]
     for f in files:
