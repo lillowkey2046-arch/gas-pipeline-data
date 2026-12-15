@@ -65,6 +65,6 @@
 
 ## 版本关系
 
-原始数据来自[1,786 条版](https://github.com/lillowkey2046-arch/Hair-strands-Ridi-Flying-Yoga-The-Future-of-Life/tree/0e9cb2be231b892ffac90a12ac7295e03cc40f53)。与 1,874 条旧版相比，同路径的 1,732 条 MAT 文件内容未变，新增 54 条，移除 142 条。移除的基础泄漏覆盖 S15/P1 与 S18/P1 共 16 条，都来自旧训练集。其物理成因未作推断。旧版压力预测结果需独立注明版本。
+原始数据来自[1,786 条版](https://github.com/lillowkey2046-arch/gas-pipeline-data/tree/0e9cb2be231b892ffac90a12ac7295e03cc40f53)。与 1,874 条旧版相比，同路径的 1,732 条 MAT 文件内容未变，新增 54 条，移除 142 条。移除的基础泄漏覆盖 S15/P1 与 S18/P1 共 16 条，都来自旧训练集。其物理成因未作推断。旧版压力预测结果需独立注明版本。
 
 [核查摘要](../metadata/audit.json)的 commit 字段指原始数据版本。管段、漏点和完整矩阵跨分组检查仅针对泄漏记录。软件会拒绝哈希不同的原始 ZIP、工况表和划分表。文档只描述当前固定版本，未提供重新生成物理仿真的脚本。

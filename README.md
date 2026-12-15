@@ -4,7 +4,7 @@
 
 [下载管道工况数据集（ZIP，约 38 MiB）](./管道工况数据集.zip?raw=true)
 
-[工况索引](metadata/manifest.csv) · [测点表](metadata/sensors.csv) · [数据字典](docs/data.md) · [管线与测点图](docs/illustrations.md) · [仿真核查](docs/validation.md) · [发布与引用](release/README.md)
+[English guide](README.en.md) · [工况索引](metadata/manifest.csv) · [测点表](metadata/sensors.csv) · [数据字典](docs/data.md) · [管线与测点图](docs/illustrations.md) · [仿真核查](docs/validation.md) · [发布与引用](release/README.md)
 
 数据版本为 `v0.2.0-rc1`。只读取压力矩阵时，下载上面的 ZIP 即可。复现实验时请下载整个仓库，保留根目录下的 ZIP。
 
@@ -134,6 +134,8 @@ python3 benchmark/run.py 管道工况数据集.zip my_validation
 ```
 
 可在验证命令末尾加 `--simple`，只运行峰值法和最近邻。另需绘图时，安装 `matplotlib==3.10.3` 并运行 `python3 benchmark/figure.py figures`。具体环境和复核方法见[结果说明](docs/results.md)。
+
+[补充分析与一键复核](research/README.md)涵盖首站工况分布、同一漏点八档孔径的响应、调流与泄漏的峰值配对、分管段错误和验证集测量扰动。另附[八幅图的图注与绘制依据](research/figures/README.md)。
 
 ## 数据使用注意事项
 
