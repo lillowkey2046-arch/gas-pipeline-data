@@ -1,0 +1,3 @@
+exclude_neighbours,folds,exact_inputs,segments_with_errors,segment_min_acc,segment_max_acc,n,correct,accuracy,macro_f1
+0,24,0,10,0.5,1.0,944,891,0.94385593,0.94384536
+1,24,0,10,0.5,1.0,944,891,0.94385593,0.94385004

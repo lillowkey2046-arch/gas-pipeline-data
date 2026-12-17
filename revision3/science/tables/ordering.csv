@@ -1,0 +1,8 @@
+﻿precision,window_s,n_strict,n_tied_no_decrease,n_any_decrease
+raw,10,66,102,0
+raw,20,88,80,0
+raw,30,137,31,0
+raw,60,167,1,0
+raw,120,167,1,0
+raw,260,166,0,2
+ticks,60,167,1,0

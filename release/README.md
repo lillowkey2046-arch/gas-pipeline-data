@@ -2,12 +2,14 @@
 
 当前为私有候选版 `v0.2.0-rc1`。尚未确定对外作者顺序、数据与代码许可、公开范围和 DOI。本页用于准备发布，不授予再分发权限。
 
+第三轮补充分析使用独立的 [32 项参考校验值](../revision3/REFERENCE.sha256)，原 41 项校验仍只覆盖原候选数据和表格。新脚本与输出不并入原冻结范围。准确的发布文件边界须按数据、软件与工程资料分别确认。见[本地发布准备](../revision3/deposit/README.md)。
+
 ## 归档记录草案
 
 | 字段 | 建议填写内容 |
 | --- | --- |
 | 标题 | 长输天然气管道工况仿真数据集 |
-| 英文题名建议 | Simulated Pressure Time Series for Operating Events in a Long-Distance Natural Gas Pipeline |
+| 英文题名建议 | Simulated pressure time series for leaks and operational changes in a long-distance natural gas pipeline |
 | 类型 | Dataset |
 | 内容 | 1,786 次管道仿真，按次提供 39 路压力，0 至 300 秒、10 Hz。含正常、调压、调流、泄漏和关阀五类工况。基准使用其中 1,344 条基础泄漏记录，在同一管线、同一首站条件和已知动作起点下按整段留出，识别八档孔径。 |
 | 关键词 | natural gas pipeline, transient simulation, pressure time series, leak diameter classification |

@@ -1,0 +1,4 @@
+﻿precision,n_compared,n_equal_peak,n_withdrawals,n_leaks,n_same_sign,n_opposite_sign,n_equal_signed_windows,n_equal_magnitude_windows
+raw,16128,44,10,36,19,25,0,0
+round4_float32,16128,44,10,36,19,25,0,0
+ticks,16128,70,12,60,28,42,0,0

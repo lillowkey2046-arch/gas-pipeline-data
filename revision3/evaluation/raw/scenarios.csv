@@ -1,0 +1,11 @@
+﻿scenario,selection,channels,window_s,n_train,n_validation,n_test,train_25mm,train_50mm,train_100mm,train_150mm,train_200mm,train_300mm,train_400mm,train_600mm
+original_39ch_60s,original,39,60,944,200,200,118,118,118,118,118,118,118,118
+grouped_39ch_60s,grouped,39,60,792,200,200,99,99,99,99,99,99,99,99
+filtered_39ch_60s,filtered,39,60,790,200,200,97,99,99,99,99,99,99,99
+filtered_36ch_60s,filtered,36,60,790,200,200,97,99,99,99,99,99,99,99
+grouped_39ch_10s,grouped,39,10,792,200,200,99,99,99,99,99,99,99,99
+grouped_39ch_30s,grouped,39,30,792,200,200,99,99,99,99,99,99,99,99
+grouped_39ch_120s,grouped,39,120,792,200,200,99,99,99,99,99,99,99,99
+filtered_39ch_10s,filtered,39,10,483,200,200,8,24,38,51,69,95,99,99
+filtered_39ch_30s,filtered,39,30,724,200,200,55,78,96,99,99,99,99,99
+filtered_39ch_120s,filtered,39,120,792,200,200,99,99,99,99,99,99,99,99

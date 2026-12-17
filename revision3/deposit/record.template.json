@@ -1,0 +1,20 @@
+{
+  "data": {
+    "title": "Simulated pressure time series for leaks and operational changes in a long-distance natural gas pipeline",
+    "authors": [],
+    "version": null,
+    "repository": null,
+    "date": null,
+    "doi": null,
+    "license_url": null
+  },
+  "software": {
+    "title": "Software for indexing and evaluating simulated pipeline pressure records",
+    "authors": [],
+    "version": null,
+    "repository": null,
+    "date": null,
+    "doi": null,
+    "license_url": null
+  }
+}

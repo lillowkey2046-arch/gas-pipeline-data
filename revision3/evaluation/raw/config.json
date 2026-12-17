@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "fbdf2d8b588c1899f65f2f56e547b11eb6b94459ace861f6bafece41c83e1b73",
+  "inputs_lf_sha256": {
+    "metadata/split.csv": "54cd4372c2b6a65d5f74b0d3090aa00f8ee2fd63dcf99baf8662682af3dce9ef",
+    "metadata/manifest.csv": "26bd94362cc23606d9d87a17bfbccbe2c47a8645d961eb589c6d829063f665e6",
+    "results/fixed/predictions.csv": "c1c15d109a3ee8ac5b57ef0912568970c4d0ee40b3e10d022639bc41e001acb3",
+    "position_groups.csv": "04b092f40362e5cb9714bc08e5d9077d9e03451a3947050976f6d43de54fb2b5"
+  },
+  "code_lf_sha256": {
+    "protocol.py": "6b048572ea1558749a306f57d64b50dac1941690c3b26581cdd84fbc03604aac",
+    "run.py": "08179c9f2566bbd76ef2f85c6e11a9d4689402b6dcdeebb551290ddbc19f95eb"
+  },
+  "python": "3.12.16",
+  "torch": "2.7.1",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "threads_per_fit": 1,
+  "device": "cpu",
+  "n_unique_scenarios": 9,
+  "fitted_grus": 27,
+  "replay_compared": 1600,
+  "replay_differences": []
+}

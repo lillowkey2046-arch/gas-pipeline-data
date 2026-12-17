@@ -1,0 +1,79 @@
+{
+  "c10_c11_first_diff_by_100s": 11,
+  "c25_c26_differ_count": 0,
+  "changed_cells": 12140438,
+  "changed_full_by_class": {
+    "flow_adjustment": 107
+  },
+  "changed_pre_by_class": {
+    "flow_adjustment": 107
+  },
+  "checked_labels": 1786,
+  "class_sizes": {
+    "flow_adjustment": 120,
+    "leak": 1356,
+    "normal": 10,
+    "pressure_adjustment": 20,
+    "valve_closure": 280
+  },
+  "finite_values_per_version": 209031654,
+  "first_1kpa_changed": 61,
+  "first_1kpa_changed_both_observed": 60,
+  "first_1kpa_lost_hit": 0,
+  "first_1kpa_max_abs_shift_when_both_s": 43.2,
+  "first_1kpa_new_hit": 1,
+  "input_sha256_csv_lf": {
+    "metadata/manifest.csv": "26bd94362cc23606d9d87a17bfbccbe2c47a8645d961eb589c6d829063f665e6",
+    "metadata/sensors.csv": "54e48d4fb0ded994330d57cb88982f76ad2e89c9965b9887b55d1038d0098028",
+    "metadata/split.csv": "54cd4372c2b6a65d5f74b0d3090aa00f8ee2fd63dcf99baf8662682af3dce9ef",
+    "管道工况数据集.zip": "fbdf2d8b588c1899f65f2f56e547b11eb6b94459ace861f6bafece41c83e1b73"
+  },
+  "max_abs_peak60_change_kpa": 0.0934600830078125,
+  "max_abs_rounding_change_kpa": 0.050067901611328125,
+  "max_raw_baseline_gap_kpa": 0.049591064453125,
+  "model_matching_event_baselines": 1776,
+  "raw_flag_counts": {
+    "baseline_differs": 107,
+    "flat_event": 2,
+    "raq_pair_differs": 68,
+    "same_pressure_different_labels": 3
+  },
+  "raw_flagged": 178,
+  "raw_matching_event_baselines": 1669,
+  "setpoint_check": {
+    "down": {
+      "equal_at_300": 10,
+      "equal_at_90": 10,
+      "ever_equal": 10,
+      "gap_300_range_mpa": [
+        0.0,
+        0.0
+      ],
+      "n": 10
+    },
+    "up": {
+      "equal_at_300": 0,
+      "equal_at_90": 0,
+      "ever_equal": 0,
+      "gap_300_range_mpa": [
+        0.3041,
+        0.9401
+      ],
+      "n": 10
+    }
+  },
+  "shape": [
+    1786,
+    39,
+    3001
+  ],
+  "split_counts": {
+    "test": 200,
+    "train": 944,
+    "validation": 200
+  },
+  "time_constant": 12,
+  "unique_model_matrices": 1784,
+  "unique_raw_matrices": 1784,
+  "verified_npz_matrices": 1786
+}

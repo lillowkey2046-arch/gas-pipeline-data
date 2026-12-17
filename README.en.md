@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Event index](metadata/manifest.csv) · [Pressure channels](metadata/sensors.csv) · [Split](metadata/split.csv) · [Quality flags](metadata/flags.csv) · [Reproduction](research/README.md)
 
+[Model-ready arrays and reproduction](revision3/README.md) · [Response tables](revision3/science/README.md) · [Retrospective checks](revision3/evaluation/README.md)
+
 This collection contains 1,786 transient or steady simulations of one natural gas pipeline. Each record is a time series of pressure on 39 channels, sampled at 10 Hz for 300 s. All 168 base leak locations have a record at each of eight orifice diameters. This pairing allows comparisons of diameter at a fixed location and comparisons of location at a fixed diameter.
 
 The five event categories have different coverage. The [inlet settings table](research/characterization/tables/coverage.csv) lists the available combinations. The data are simulated and have no independent field labels for leak transients.
@@ -43,7 +45,7 @@ print(pressure[4, 400])
 
 ## What the records represent
 
-The simulation team reports PipelineStudio 4.2.1.0, 34 segments, 781.7 km, an internal diameter of 1,016 mm, a solver step of 0.05 s and a total simulation time of 2,700 s. The archive contains only the 0–300 s exports. Events are scheduled at 40 s. Sensor response may be delayed. The base leaks use a reported inlet condition of 9.0 MPa and 14 million m³/day. Segment and point indices identify locations. S15 and S18 contain P2–P5 only, the other segments P1–P5. Distances and the full network graph cannot be recovered from row order.
+The simulation team reports PipelineStudio 4.2.1.0, 34 segments, an internal diameter of 1,016 mm, a solver step of 0.05 s and a total simulation time of 2,700 s. The archive contains only the 0–300 s exports. Events are scheduled at 40 s. Sensor response may be delayed. The base leaks use a reported inlet condition of 9.0 MPa and 14 million m³/day. Segment and point indices identify locations. S15 and S18 contain P2–P5 only, the other segments P1–P5. The reported length of 781.7 km differs from the sum of pipe lengths in the supplied template. Treat P1–P5 as nominal indices. The geometry of the actual runs remains unconfirmed.
 
 The reported engineering setup, export properties and checks on earlier steady-state evidence are documented [separately](docs/validation.md). The simulator project, full control history, solver logs and original field measurements are outside the archive. Reproducible processing begins with the exported matrices. One of six earlier steady-state comparisons shares the inlet setting of an archived record. Four of seven valves with matching names differ beyond rounding tolerance between the earlier simulation table and the export. The earlier percentage errors cannot be assigned to this release.
 
