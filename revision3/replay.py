@@ -51,6 +51,7 @@ def main(args):
     run(HERE/'model_data/build.py', ROOT, d/'model_data/results')
     run(HERE/'model_data/read.py', d/'model_data/results','--verify')
     run(HERE/'science/analyze.py', ROOT, d/'science/tables')
+    run(HERE/'science/paired_peaks.py', ROOT, d/'science/paired', '--tables', d/'science/tables')
     run(HERE/'robustness/buffer.py', ROOT, d/'robustness/tables')
     e = d/'evaluation'
     run(HERE/'evaluation/run.py', ROOT, e/'raw', '--workers', args.workers)

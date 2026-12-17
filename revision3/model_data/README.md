@@ -1,6 +1,6 @@
 # Pressure data for model development
 
-The local offline copy includes the compressed arrays. In a repository checkout, run `python3 materialize.py` from this directory to reconstruct and verify them before reading. This step also requires SciPy.
+Run `python3 materialize.py` from this directory to build and verify `results/pressure.npz` from the original ZIP. This step requires NumPy and SciPy.
 
 The model archive (results/pressure.npz) holds one matrix per simulation. It covers 1,786 cases from a single gas-pipeline model. Each matrix has 39 pressure channels and 3,001 samples at 0.1 s intervals, from 0 to 300 s inclusive. Pressures are in MPa. The source archive is retained separately. This derivative standardizes decimal precision, without centering, scaling, interpolation or removal of channels. [中文使用说明](使用说明.md)
 
@@ -105,4 +105,3 @@ The [summary](results/summary.json) gives counts and input hashes. These checks 
 | Precision as a class cue | Rounding changes at least one pre-event value in 107 of 120 flow adjustments and none of the other 1,666 cases. Rounding the derivative again changes no value. The check does not establish that a particular classifier used this cue. |
 | Threshold sensitivity | The largest change to any individual pressure is 0.0500679 kPa. The largest absolute change in a 60 s peak is 0.09346 kPa. First crossing times change for 60 flow adjustments observed in both versions, by up to 43.2 s. One additional case crosses only in the derivative. |
 | Pressure commands | All ten downward commands match C01 at 90 and 300 s. None of the ten upward commands match any observed C01 sample after onset. At 300 s the shortfall ranges from 0.3041 to 0.9401 MPa. |
-

@@ -8,6 +8,8 @@ At a fixed location, the largest absolute pressure change over the first 60 s in
 
 The peak ranges overlapped for each of the seven adjacent diameter pairs. To compare across locations, we paired the smaller opening at each site with the larger opening at each of the 167 other sites. The smaller opening gave a larger peak in 39,523 of 196,392 comparisons (20.1%). This limits the use of a common peak cutoff across sites. See [paired differences](tables/diameter_steps.csv) and [ordering within sites](tables/ordering.csv).
 
+Extending the observation window from 60 to 120 s leaves 9,389 of the same 196,392 pairs with a higher peak for the smaller opening (4.8%). Of the 39,523 pairs that met this condition at 60 s, 30,467 switched to a higher peak for the larger opening, 9,055 kept the same ordering and one became tied. See the [paired comparisons](paired/README.md) for the two-site example, six time windows and reproduction commands.
+
 ## Which channels respond first?
 
 For each run, we kept every row that first reached a change of 1 kPa at the earliest qualifying sample. We then compared the two sets of rows for each of the 28 different diameter pairs across all combinations of nominal locations. The following proportions use only pairs in which **both** runs reached 1 kPa by 60 s. The numerator counts pairs with at least one shared row among the earliest responders.

@@ -1,18 +1,14 @@
 # 长输天然气管道工况仿真数据集
 
-本数据集包含 1,786 条管道工况仿真记录，覆盖正常运行、调压、调流、泄漏和阀门关断。每个 `.mat` 文件对应一次仿真，按固定行序保存 39 路压力时序。仿真软件为 PipelineStudio 4.2.1.0。
+同一条长输天然气管道的 1,786 次仿真，涵盖泄漏、调压、调流、阀门关断和稳态运行。每次仿真记录 39 路压力，采样频率为 10 Hz，时长为 300 s。仿真软件为 PipelineStudio 4.2.1.0。
+
+在相同首站条件下，168 个泄漏位置各有 8 档孔径的记录。固定漏点可以比较孔径，固定孔径可以比较位置。每条记录都保留了动作前 40 秒的压力。
 
 [下载管道工况数据集（ZIP，约 38 MiB）](./管道工况数据集.zip?raw=true)
 
 [English guide](README.en.md) · [工况索引](metadata/manifest.csv) · [测点表](metadata/sensors.csv) · [数据字典](docs/data.md) · [管线与测点图](docs/illustrations.md) · [仿真核查](docs/validation.md) · [发布与引用](release/README.md)
 
-数据版本为 `v0.2.0-rc1`。只读取压力矩阵时，下载上面的 ZIP 即可。复现实验时请下载整个仓库，保留根目录下的 ZIP。
-
-## 建模数据和复核结果
-
-[读取建模版、复算与使用边界](revision3/README.md)　[孔径分类与空间划分](revision3/evaluation/README.zh.md)　[压力响应对照](revision3/science/README.md)
-
-原始文件保留导出精度。另提供四位小数版的构建脚本，便于检查多类别任务中的精度差异。原有 1,344 条主泄漏记录在两版中逐值相同。分析新增的分组和去重对照只改变训练集，不覆盖原基准。
+当前公开版本为 `v0.2.0-rc1`。读取压力矩阵只需下载上面的 ZIP。复现实验请下载整个仓库，将数据 ZIP 保留在根目录，无需解压。
 
 ## 快速上手
 
@@ -57,7 +53,7 @@ python3 examples/quickstart.py --predict
 | --- | --- |
 | 变量 | 名称以 `_DE_time` 结尾，例如 `X0251_DE_time` |
 | 数值 | `float32` 压力，单位 MPa |
-| 行 | 39 个测点，文件之间采用同一行序。第 1、2、39 行依次对应 `Node0001`（JP 站分输）、`Node0002`（F01 阀室）、`Node0075`（NK 末站） |
+| 行 | 39 路压力，各文件的通道顺序相同。第 1、2、39 行依次对应 `Node0001`（JP 站分输）、`Node0002`（F01 阀室）、`Node0075`（NK 末站） |
 | 列 | 3,001 个采样时刻，从 0 s 至 300 s，间隔 0.1 s，含首尾 |
 | 动作起点 | 调压、调流、泄漏和阀门关断统一设在 40 s。各测点的压力响应可晚于该时刻 |
 
@@ -94,9 +90,24 @@ print(key, pressure.shape, pressure.dtype)
 # X0253_DE_time (39, 3001) float32
 ```
 
-`pressure[0, 400]` 为第 1 个测点在 40 s 时的压力。
+`pressure[0, 400]` 为第 1 个通道在 40 s 时的压力。
 
-## 同样的峰值，两种压力变化过程
+## 泄漏位置与观测时长
+
+在同一位置比较 50 mm 和 100 mm 泄漏，168 个位置的前 60 秒压力变化峰值均以 100 mm 更大。换成不同位置的两次泄漏，峰值大小还取决于观测时长。
+
+| 泄漏位置 | 孔径 | 首次达到 1 kPa | 前 60 秒峰值 | 前 120 秒峰值 |
+| --- | ---: | ---: | ---: | ---: |
+| S34/P5 | 50 mm | 14.3 s | 15.90 kPa | 21.80 kPa |
+| S4/P3 | 100 mm | 61.4 s | 0.60 kPa | 28.40 kPa |
+
+时长从仿真第 40 秒起算。峰值取全部通道相对第 39.9 秒压力的最大绝对变化。上例选自两档孔径在 60 秒内峰值差最大和最小的两个位置。[查看两个位置各自的两档记录](revision3/science/paired/examples.csv)
+
+把 8 档孔径按大小排列，逐一比较相邻两档。每个小孔径工况分别与其余 167 个位置的大孔径工况配对，共 196,392 对。小孔径峰值更高的比例在 60 秒时为 20.1%，120 秒时为 4.8%。两个时窗沿用完全相同的配对，每条记录会参与多次比较。
+
+[逐档统计](revision3/science/paired/pairs.csv) · [六种观测时长](revision3/science/paired/windows.csv) · [同一对工况的峰值排序变化](revision3/science/paired/transitions.csv) · [计算方法与字段](revision3/science/paired/README.md)
+
+## 调流与泄漏的压力曲线
 
 在首站压力 9.0 MPa、日输量 1,400 万 m³ 的条件下，DD 站调流和 S3/P4 的 50 mm 泄漏在动作后 60 秒内的最大压力变化都约为 **4.20 kPa**。调流后 13.2 秒，已有测点变化达到 1 kPa。泄漏工况达到同一幅度用了 40.2 秒。
 
@@ -123,17 +134,28 @@ print(key, pressure.shape, pressure.dtype)
 
 [评估协议](docs/protocol.md) · [五种方法的完整记录](docs/results.md) · [逐管段得分](results/fixed/by_segment.csv) · [逐条预测](results/fixed/predictions.csv) · [相关数据集](docs/related-work.md)
 
+[按累计管长分组的对照](revision3/evaluation/README.zh.md)使用 792 条训练记录，仍评估同一批 200 条测试记录。不同观测时长、重复输入筛选及通道选择的结果见[分类汇总表](revision3/evaluation/scores/summary.csv)。
+
 ## 复现
 
-使用 Python 3.12，在仓库根目录运行。最后一条命令需要一个新的或空的输出目录。
+只复算泄漏孔径配对时，安装快速上手中的依赖即可。下列命令在新目录生成四张 CSV 表，逐例核对原始矩阵和参考峰值。
+
+```sh
+python3 revision3/science/paired_peaks.py . new_pairs
+```
+
+完整复算需要安装 PyTorch。请在仓库根目录运行，两个输出目录均使用尚不存在的名称。
 
 ```sh
 python3 -m pip install -r requirements.txt
-python3 benchmark/test_protocol.py
-python3 benchmark/reproduce.py reproduced
+python3 research/check_all.py new_original
+python3 revision3/replay.py new_revision3
 ```
 
-程序从原始 ZIP 重建索引，复跑验证和固定测试，再核对预测、评分和峰值配对结果。单独复算调流与泄漏示例可运行 `python3 benchmark/peak_pairs.py reproduced/pairs`，只需要 NumPy 和 SciPy。开发自己的方法时，建议先运行验证模式。
+- [原始基准](research/README.md)核对 41 个归档文件，重建索引，复跑五种方法、逐管段统计和验证集扰动实验。
+- [补充分析](revision3/README.md)从原始 ZIP 构建四位小数版压力数组，复算泄漏配对、时窗和管段对照，核验 36 个输出文件。原始导出精度和统一精度的差异见[建模数据说明](revision3/model_data/使用说明.md)。
+
+开发自己的方法时，建议先运行验证模式。
 
 ```sh
 python3 benchmark/run.py 管道工况数据集.zip my_validation
@@ -151,4 +173,4 @@ python3 benchmark/run.py 管道工况数据集.zip my_validation
 - 12 条补充泄漏只覆盖 3 个漏点和 2 种孔径，不能代表整条管线在其他首站条件下的表现。
 - 本版尚未附可独立复核的泄漏瞬态实测对照。对已标记记录的物理原因保留判断。
 
-引用记录时请保留版本号、提交标识和[数据指纹](metadata/audit.json)。本候选版未声明开放许可，尚未分配 DOI。详见[数据发布与引用方案](release/README.md)。
+引用时请注明版本、所用提交和[原始 ZIP 校验值](metadata/audit.json)。本版尚未分配 DOI，仓库未声明数据与代码的开放许可。见[版本与引用](release/README.md)。

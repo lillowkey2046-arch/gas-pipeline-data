@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Event index](metadata/manifest.csv) · [Pressure channels](metadata/sensors.csv) · [Split](metadata/split.csv) · [Quality flags](metadata/flags.csv) · [Reproduction](research/README.md)
 
-[Model-ready arrays and reproduction](revision3/README.md) · [Response tables](revision3/science/README.md) · [Retrospective checks](revision3/evaluation/README.md)
+[Model-ready arrays and reproduction](revision3/README.md) · [Response tables](revision3/science/README.md) · [Segment and window comparisons](revision3/evaluation/README.md)
 
 This collection contains 1,786 transient or steady simulations of one natural gas pipeline. Each record is a time series of pressure on 39 channels, sampled at 10 Hz for 300 s. All 168 base leak locations have a record at each of eight orifice diameters. This pairing allows comparisons of diameter at a fixed location and comparisons of location at a fixed diameter.
 
@@ -81,10 +81,43 @@ All 178 flagged records remain in the archive. Across the 1,786 records there ar
 
 Among ten inlet settings, only three include leaks. A classifier could exploit this imbalance. Within the base setting, all 1,387 records share identical pre-event pressures. Only one steady reference is available at that setting. The [matched examples](research/characterization/README.md) are descriptive and give no false-alarm rate.
 
-## A reproducible use case
+## Leak location and observation time
+
+At each of the 168 sites, the 100 mm leak produced a larger peak than the 50 mm leak during the first 60 s. Across sites, the ordering can change with the observation window. The example below uses the sites with the largest and smallest 60 s differences between the two diameters. [All four records](revision3/science/paired/examples.csv)
+
+| Site | Diameter | First change ≥ 1 kPa | Peak at 60 s | Peak at 120 s |
+| --- | ---: | ---: | ---: | ---: |
+| S34/P5 | 50 mm | 14.3 s | 15.90 kPa | 21.80 kPa |
+| S4/P3 | 100 mm | 61.4 s | 0.60 kPa | 28.40 kPa |
+
+Each peak is the maximum absolute pressure change across all channels and samples from the 40 s onset to the cutoff, relative to 39.9 s. Across seven adjacent diameter pairs and distinct sites, the smaller opening produced the higher peak in 39,523 of 196,392 comparisons at 60 s (20.1%) and 9,389 at 120 s (4.8%). The windows use the same pairs. A run contributes to multiple comparisons.
+
+[Diameter pairs](revision3/science/paired/pairs.csv) · [Six windows](revision3/science/paired/windows.csv) · [Changes in ordering](revision3/science/paired/transitions.csv) · [Methods and fields](revision3/science/paired/README.md)
+
+## Diameter classification on held-out segments
 
 For a known leak beginning at 40 s, classify its diameter as 25, 50, 100, 150, 200, 300, 400 or 600 mm. Split by segment before deriving windows. Training uses 944 cases from 24 segments. Validation (S6, S8, S19, S23, S29) and test (S1, S10, S16, S27, S33) each contain 200 cases from five other segments. The same test segments were previously used in forecasting work. This is a within-pipeline benchmark with a known onset.
 
 The peak baseline uses the full 10 Hz window. The other methods use two 61-point sequences. At each whole second from 40 to 100 s, take the maximum and mean across channels of absolute pressure changes from 39.9 s in kPa, then apply `log1p`. The [full results](results/fixed/summary.csv) cover all five baselines. In the full test, 1-NN correctly classified 190/200 records. GRU accuracy averaged 92.8% across three seeds. The [individual predictions](results/fixed/predictions.csv), [validation stress tests](research/sensitivity/README.md) and [reproduction commands](research/README.md) accompany the scores.
 
-**Version and access.** Private candidate v0.2.0-rc1. The raw data commit and ZIP fingerprint are recorded in [audit.json](metadata/audit.json). Record the code commit separately. The candidate has no assigned DOI or open redistribution licence. [Release notes](release/README.md).
+The [grouped comparison](revision3/evaluation/README.md) keeps 792 training cases and the same 200 test cases. [Results by window and channel set](revision3/evaluation/scores/summary.csv)
+
+## Reproduction
+
+For the four paired-peak tables, use the NumPy and SciPy versions above. Run from the repository root with a new output directory.
+
+```sh
+python3 revision3/science/paired_peaks.py . new_pairs
+```
+
+For the full analysis, the first script verifies 41 archived files and reproduces the original benchmark. The second rebuilds the model arrays, paired comparisons and supplementary evaluations, checking 36 output files.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 research/check_all.py new_original
+python3 revision3/replay.py new_revision3
+```
+
+## Version and citation
+
+Public release candidate `v0.2.0-rc1`. Please record the code commit and the [source archive checksum](metadata/audit.json). The project has no assigned DOI or declared open licence for the data or code. [Version and citation](release/README.md)

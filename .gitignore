@@ -6,3 +6,7 @@ __pycache__/
 /figures/
 /my_validation/
 /new_results/
+/new_pairs/
+/new_original/
+/new_revision3/
+/revision3/model_data/results/pressure.npz
