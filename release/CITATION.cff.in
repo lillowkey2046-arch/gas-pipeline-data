@@ -2,7 +2,7 @@
 cff-version: 1.2.0
 type: dataset
 message: "Please cite the archived dataset version used for your analysis."
-title: "长输天然气管道工况仿真数据集"
+title: "GasPipeSim — Simulated operating events in natural gas pipelines"
 authors:
   - family-names: "{{FAMILY_NAME}}"
     given-names: "{{GIVEN_NAMES}}"
